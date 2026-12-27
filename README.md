@@ -18,3 +18,7 @@ The Arduino sketches implement the network-facing mechanisms used by CVLabCore.
 Use Arduino IDE with the matching UNO R4 WiFi or Opta board support. Inspect each sketch's includes for WiFiS3, WiFi, Servo, LED matrix and Opta expansion requirements. Build one target at a time. For carousels keep the selected sketch separate from the other sketch to avoid duplicate setup and loop functions.
 
 Check board assignment, pin map, network settings and port against the installed unit before uploading. Keep local wireless configuration private. Uploading resets the controller. Coordinate commissioning with the equipment operator. The Python dummy services can exercise command formats without flashing a board.
+
+## Software licence
+
+The original CVLab software in this repository is licensed under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`). This grant excludes manuscript text and figures, photographs, experimental data and third-party materials. Third-party components retain their own terms.
