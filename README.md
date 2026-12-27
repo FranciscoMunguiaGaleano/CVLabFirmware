@@ -1,16 +1,20 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/FranciscoMunguiaGaleano/CVLabCore/04d94fd6020e5f67c6deb5961af74ff7b3248360/docs/imgs/CVLab.png" alt="alt text" width="20%"></p>
-  
-# CVLabFirmware
-This package contains all the low-level drivers necessrary to control all the bespoke labware used by CVLab
+# CVLab embedded controllers
 
-## Features
-- Carousels
-- pHmeter
-- Pipette
-- PLC
-- Polisher
-- Peristaltic pumps
-## Quick start
-1. Use Arduino IDE to load the drivers in Arduino UNO 4rev wi-fi
-1. For the PLC use an Arduino Opta PLC with a mechanical switches extension.
+[Platform video](https://youtu.be/3tm7NqCpE-c)
+
+The Arduino sketches implement the network-facing mechanisms used by CVLabCore.
+
+| Directory | Device |
+| --- | --- |
+| carousel | Separate upper and lower carousel sketches |
+| pHmetter | Analogue pH probe |
+| pippette | Pipette accessory servos |
+| plc_server | Opta PLC and relay expansion |
+| polisher | Electrochemical station accessories |
+| pumps | Peristaltic pumps and lift |
+| stirrer | Stirring and washing |
+| toledopHmetter | Toledo meter button actuator |
+
+Use Arduino IDE with the matching UNO R4 WiFi or Opta board support. Inspect each sketch's includes for WiFiS3, WiFi, Servo, LED matrix and Opta expansion requirements. Build one target at a time. For carousels keep the selected sketch separate from the other sketch to avoid duplicate setup and loop functions.
+
+Check board assignment, pin map, network settings and port against the installed unit before uploading. Keep local wireless configuration private. Uploading resets the controller. Coordinate commissioning with the equipment operator. The Python dummy services can exercise command formats without flashing a board.
